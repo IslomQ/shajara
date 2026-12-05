@@ -10,6 +10,32 @@ A private family-tree website for our family and lineage.
 - Languages: **Oʻzbekcha (lotin)**, **Ўзбекча (кирилл)**, **English**.
 - All data lives in **Supabase**: database, logins, and photos in private storage. It's the same on every device and updates live.
 
+## New in v2
+
+- **Seasons change by themselves:** snow in winter, blossoms in spring, green leaves and fireflies in summer, golden falling leaves in autumn.
+- **Clan colours:** each child of the eldest ancestor starts a clan (urugʻ) with its own colour, and the colour gets lighter with every generation. A legend at the bottom lists the clans.
+- **Fold branches** with the small − / + button under a parent, which helps with very big families.
+- **Settings:** language, day/night, text size (for elders), clan colours on/off, animations on/off.
+- **Help:** press **?** or the ❔ button. It has a short guide and all keyboard shortcuts.
+- **Fast with 500+ people:** the tree, leaves and grass are drawn once on a canvas.
+
+### Keyboard shortcuts
+
+| Key | Action |
+|---|---|
+| `/` or `Ctrl K` | Search |
+| `N` | Add a person |
+| `E` / `P` / `C` / `S` | Edit / change photo / add child / add spouse (selected person) |
+| `Del` | Delete (asks first) |
+| `↑ ↓ ← →` | Go to parent, child, brother/sister (or move the view) |
+| `X` | Fold / open the branch |
+| `M` / `Home` | Go to me / go to the eldest ancestor |
+| `+` `−` `0` | Zoom in, zoom out, show the whole tree |
+| `B` `G` `A` `,` | Notifications, members, admin, settings |
+| `T` / `L` | Day–night / language |
+| `?` | Help |
+| `Esc` | Close |
+
 ## Files
 
 | Path | What it is |

@@ -15,7 +15,7 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <div id="stage" aria-label="Family tree">
-  <div id="tilt"><div id="world"></div></div>
+  <div id="tilt"><div id="world"><canvas id="canopy"></canvas><div id="layer"></div></div></div>
 </div>
 
 <!-- Top bar -->
@@ -26,6 +26,7 @@
     <button class="ib" data-act="members" data-ta="members"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.8 3.2-6 6.5-6s5.9 2.2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c3 0 5 1.8 5.5 5"/></svg></button>
     <button class="ib" data-act="notifs" data-ta="notifications"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><b class="badge" id="nBadge" hidden></b></button>
     <button class="ib" data-act="admin" data-ta="admin" id="adminBtn" hidden><svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg><b class="badge" id="aBadge" hidden></b></button>
+    <button class="ib" data-act="help" data-ta="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></button>
     <button class="ib me" data-act="settings" data-ta="settings" id="meBtn"></button>
   </div>
 </header>
@@ -35,6 +36,7 @@
   <button class="ib" data-act="zout" data-ta="zoomOut"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   <button class="ib" data-act="fit" data-ta="fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
+<nav id="legend" hidden aria-label="Clans"></nav>
 <button id="fab" class="btn pri fab" data-act="add" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-t="addPerson"></span></button>
 
 <!-- Empty tree -->
