@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz" data-mode="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oila shajarasi</title>
+<meta name="theme-color" content="#03100a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M28 62h8l-1-20h-6z' fill='%236b4a2b'/%3E%3Ccircle cx='32' cy='24' r='20' fill='%232e8b3e'/%3E%3Ccircle cx='18' cy='32' r='12' fill='%2338a149'/%3E%3Ccircle cx='46' cy='32' r='12' fill='%2338a149'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div id="stage" aria-label="Family tree">
+  <div id="tilt"><div id="world"></div></div>
+</div>
+
+<!-- Top bar -->
+<header id="top" hidden>
+  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M28 62h8l-1-20h-6z" fill="#8a5a33"/><circle cx="32" cy="24" r="20" fill="#2e8b3e"/><circle cx="18" cy="32" r="12" fill="#38a149"/><circle cx="46" cy="32" r="12" fill="#38a149"/></svg><span data-t="app"></span></div>
+  <input id="q" type="search" autocomplete="off" data-tp="search">
+  <div class="ibs">
+    <button class="ib" data-act="members" data-ta="members"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.8 3.2-6 6.5-6s5.9 2.2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c3 0 5 1.8 5.5 5"/></svg></button>
+    <button class="ib" data-act="notifs" data-ta="notifications"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><b class="badge" id="nBadge" hidden></b></button>
+    <button class="ib" data-act="admin" data-ta="admin" id="adminBtn" hidden><svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg><b class="badge" id="aBadge" hidden></b></button>
+    <button class="ib me" data-act="settings" data-ta="settings" id="meBtn"></button>
+  </div>
+</header>
+
+<div id="zoom" hidden>
+  <button class="ib" data-act="zin" data-ta="zoomIn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="ib" data-act="zout" data-ta="zoomOut"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button class="ib" data-act="fit" data-ta="fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<button id="fab" class="btn pri fab" data-act="add" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-t="addPerson"></span></button>
+
+<!-- Empty tree -->
+<section id="empty" class="center" hidden>
+  <div class="card glass">
+    <div class="seed" aria-hidden="true"></div>
+    <h2 data-t="emptyTitle"></h2>
+    <p data-t="emptyText"></p>
+    <button class="btn pri" data-act="add" data-t="addFirst"></button>
+  </div>
+</section>
+
+<!-- Sign in / sign up -->
+<section id="auth" class="center" hidden>
+  <form class="card glass" id="authForm" novalidate>
+    <div class="langs" id="authLangs"></div>
+    <svg class="crest" viewBox="0 0 120 90" aria-hidden="true">
+      <path d="M56 88h8l-1-30h-6z" fill="#8a5a33"/>
+      <circle cx="60" cy="36" r="26" fill="#2e8b3e"/><circle cx="36" cy="46" r="18" fill="#38a149"/><circle cx="84" cy="46" r="18" fill="#38a149"/><circle cx="60" cy="22" r="16" fill="#46b356"/>
+      <g fill="none" stroke="#9dffb6" stroke-width="2"><path d="M60 22v20M60 42H40v10M60 42h20v10"/></g>
+      <g fill="#e9fff0" stroke="#9dffb6" stroke-width="2"><circle cx="60" cy="20" r="6"/><circle cx="40" cy="54" r="5"/><circle cx="80" cy="54" r="5"/></g>
+    </svg>
+    <h1 data-t="app"></h1>
+    <p class="quote" data-t="quote"></p>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab on" data-mode="in" data-t="signin"></button>
+      <button type="button" class="tab" data-mode="up" data-t="signup"></button>
+    </div>
+    <label class="f nameF" hidden><span data-t="fullname"></span><input name="name" autocomplete="name"></label>
+    <label class="f"><span data-t="email"></span><input name="email" type="email" autocomplete="email" required></label>
+    <label class="f"><span data-t="password"></span><input name="password" type="password" autocomplete="current-password" minlength="6" required></label>
+    <p class="msg" id="authMsg" role="alert"></p>
+    <button class="btn pri wide" id="authGo" data-t="signin"></button>
+    <button type="button" class="link" id="forgot" data-t="forgot"></button>
+  </form>
+</section>
+
+<!-- Waiting for approval -->
+<section id="wait" class="center" hidden>
+  <div class="card glass">
+    <div class="hourglass" aria-hidden="true"></div>
+    <h2 id="waitTitle" data-t="pendingTitle"></h2>
+    <p id="waitText"></p>
+    <div class="row"><button class="btn pri" data-act="recheck" data-t="checkAgain"></button><button class="btn" data-act="signout" data-t="signout"></button></div>
+  </div>
+</section>
+
+<aside id="drawer" hidden aria-live="polite">
+  <button class="ib x" data-act="closeDrawer" data-ta="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="drawerBody"></div>
+</aside>
+
+<dialog id="modal"><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="loading"><div class="spin"></div></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
