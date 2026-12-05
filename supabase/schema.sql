@@ -275,3 +275,11 @@ begin
   begin alter publication supabase_realtime add table public.requests;      exception when others then null; end;
   begin alter publication supabase_realtime add table public.notifications; exception when others then null; end;
 end $$;
+
+-- ---------- Table permissions ----------
+-- Newer Supabase projects don't expose new tables automatically.
+-- Logged-in users get access here; Row Level Security above still decides which rows they see.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.people, public.profiles, public.requests, public.notifications to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.is_approved(), public.is_admin(), public.approve_request(uuid), public.reject_request(uuid, text) to authenticated;
